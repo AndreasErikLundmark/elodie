@@ -39,7 +39,6 @@ export default function ItsTooBad() {
 
   const [isAppLoading, setIsAppLoading] = useState(true);
 
-  // ⭐ SAME AS REFERENCE
   const [isFoldOpen, setIsFoldOpen] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
