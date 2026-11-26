@@ -1,3 +1,5 @@
+// https://app.netlify.com
+
 import { useState, useRef, useEffect } from "react";
 import "./App.css";
 import bg from "../src/assets/images/atendbg.webp";
