@@ -84,8 +84,17 @@ export default function ItsTooBad() {
   };
 
   const handleSelectSong = (index: number) => {
+    const selectedSong = originalButtonList[index].song;
     setActiveButton(originalButtonList[index].id);
+
     setSongIndex(index);
+    const audio = audioRef.current;
+
+    if (audio && audioSource === selectedSong) {
+      audio.play();
+      setIsMusicPlaying(true);
+      return;
+    }
     setIsMusicPlaying(true);
     setAudioSource(originalButtonList[index].song);
   };
