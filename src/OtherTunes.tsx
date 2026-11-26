@@ -88,8 +88,15 @@ const OtherTunes = () => {
         onClick={() => {
           setActiveButton(button.id);
           setSongIndex(button.id - 1);
-          setIsMusicPlaying(true);
+
+          if (audioSource === button.song && audioRef.current) {
+            audioRef.current.play().catch(console.error);
+            setIsMusicPlaying(true);
+            return;
+          }
+
           setAudioSource(button.song);
+          setIsMusicPlaying(true);
         }}
       >
         {button.title}
@@ -160,12 +167,27 @@ const OtherTunes = () => {
     }
   };
 
+  // useEffect(() => {
+  //   if (audioSource && audioRef.current && isMusicPlaying) {
+  //     audioRef.current.load();
+  //     audioRef.current.play();
+  //   }
+  // }, [audioSource]);
   useEffect(() => {
-    if (audioSource && audioRef.current && isMusicPlaying) {
-      audioRef.current.load();
-      audioRef.current.play();
+    const audio = audioRef.current;
+
+    if (!audio || !audioSource) return;
+
+    audio.pause();
+    audio.load();
+
+    if (isMusicPlaying) {
+      audio.play().catch((error) => {
+        console.error("Audio playback failed:", error);
+        setIsMusicPlaying(false);
+      });
     }
-  }, [audioSource]);
+  }, [audioSource, isMusicPlaying]);
 
   const handleLoadStart = () => {
     if (loadingTimeoutRef.current) clearTimeout(loadingTimeoutRef.current);
